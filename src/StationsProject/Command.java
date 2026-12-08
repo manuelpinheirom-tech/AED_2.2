@@ -10,6 +10,7 @@ public enum Command {
     FIND_JOURNEY("findjourney"),
     FIND_JOURNEY_MIN_STOPS("findjourneyminstops"),
     REMOVE_JOURNEY("removejourney"),
+    MIN_TRANSFERS("mintransfers"),
     HELP("help"),
     QUIT("quit"),
     UNKNOWN("");

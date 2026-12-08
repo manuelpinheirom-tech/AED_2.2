@@ -223,6 +223,24 @@ public class Main {
     }
 
     /**
+     * Time complexity: Best O(1) (invalid station or wrong order, detected before
+     * the search); Worst O(T_minTransfers), the cost of the search in the network.
+     */
+     private static void minTransfers(Scanner in, App app) {
+        String origin = in.nextLine().trim();
+        String destination = in.nextLine().trim();
+        try {
+            int transfers = app.minTransfers(origin, destination);
+            if (transfers < 0) System.out.print(Message.UNREACHABLE);
+            else System.out.printf(Message.MIN_TRANSFERS.toString(), transfers);
+        } catch (InvalidStationException e) {
+            System.out.print(Message.INVALID_STATION);
+        } catch (StationsOrderException e) {
+            System.out.print(Message.WRONG_ORDER);
+        }
+    }
+
+    /**
      * Discards n input lines.
      * Time complexity: Best/Worst O(n).
      */

@@ -16,6 +16,7 @@ public enum Message {
             + "findJourney: Finds the earliest journey that allows a passenger to travel from one station to another.\n"
             + "findJourneyMinStops: Finds the direct journey with the minimum number of stops.\n"
             + "removeJourney: Removes the given journey from the transportation network.\n"
+            + "minTransfers: Determines the minimum number of transfers required to travel between two stations.\n"
             + "help: Displays the list of available commands.\n"
             + "quit: Saves the transportation network and terminates the application.\n"),
 

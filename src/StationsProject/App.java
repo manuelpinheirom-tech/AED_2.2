@@ -75,6 +75,24 @@ public interface App extends Serializable {
             throws InvalidStationException, InvalidTimeException, InvalidIntervalException,
             StationsOrderException, NoSuchElementException;
 
+
+    /**
+     * Determines the minimum number of transfers needed to travel from the origin to the
+     * destination, ignoring all times. Only the connections given by the stored journeys count.
+     *
+     * @param origin      name of the origin station (case-insensitive)
+     * @param destination name of the destination station (case-insensitive)
+     * @return the minimum number of transfers, or -1 if the destination is unreachable
+     * @throws InvalidStationException if a station does not belong to the line
+     * @throws StationsOrderException  if the origin does not come before the destination
+     *
+     * Time complexity: Best O(1) (error, or the first journey already reaches the destination);
+     * Worst O(P + J + S) expected, from a single breadth-first search (P = total stops,
+     * J = journeys, S = stations visited).
+     */
+    int minTransfers(String origin, String destination)
+            throws InvalidStationException, StationsOrderException;
+
     /**
      * Serializes the network to a file.
      *
@@ -113,6 +131,8 @@ public interface App extends Serializable {
      * Time complexity: Best O(1) expected; Worst O(S) (collision or rehash).
      */
     void addStation(String station);
+
+
 
 
 }
