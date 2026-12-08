@@ -14,7 +14,7 @@ import java.io.Serializable;
 public class StationClass implements Station, Serializable {
     private final String name;
     private final int position;
-    private final AVLTree<DepartureKey, StopClass> departures;
+    private final AVLTreeFrom<DepartureKey, StopClass> departures;
 
     @Serial
     private static final long serialVersionUID = 1L;
@@ -30,7 +30,7 @@ public class StationClass implements Station, Serializable {
     public StationClass(String name, int position) {
         this.name = name;
         this.position = position;
-        this.departures = new AVLTree<>();
+        this.departures = new AVLTreeFrom<>();
     }
 
     /**
