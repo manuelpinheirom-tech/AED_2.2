@@ -41,6 +41,15 @@ public class BSTree<K extends Comparable<K>,V> extends BTree<Entry<K,V>> impleme
     }
 
     /**
+     * Compares two keys using the tree's comparator.
+     *
+     * Time complexity: Best case: O(1), Worst case: O(1)
+     */
+    protected int compare(K a, K b) {
+        return comparator.compare(a, b);
+    }
+
+    /**
      * Constructors
      *
      * Time complexity: Best case: O(1), Worst case: O(1)

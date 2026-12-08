@@ -241,6 +241,27 @@ public class AppClass implements App, Serializable {
         return bestJourney;
     }
 
+
+    /**
+     * Time complexity: Best O(1) expected (error); otherwise see bfsMinTransfers.
+     */
+    @Override
+    public int minTransfers(String origin, String destination)
+            throws InvalidStationException, StationsOrderException {
+        Station originStation = stations.get(origin.toLowerCase());
+        Station destinationStation = stations.get(destination.toLowerCase());
+        if (originStation == null || destinationStation == null)
+            throw new InvalidStationException();
+        if (originStation.getPosition() >= destinationStation.getPosition())
+            throw new StationsOrderException();
+        return findMinTransfers(originStation, destinationStation);
+    }
+
+    private static int findMinTransfers(Station origin, Station destination) {
+
+    }
+
+
     /**
      * Time complexity: Best/Worst O(1): the string has a fixed length of 5.
      */

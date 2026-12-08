@@ -14,7 +14,7 @@ import java.io.Serializable;
 public class StationClass implements Station, Serializable {
     private final String name;
     private final int position;
-    private final BSTreeFrom<DepartureKey, StopClass> departures;
+    private final AVLTree<DepartureKey, StopClass> departures;
 
     @Serial
     private static final long serialVersionUID = 1L;
@@ -30,7 +30,7 @@ public class StationClass implements Station, Serializable {
     public StationClass(String name, int position) {
         this.name = name;
         this.position = position;
-        this.departures = new BSTreeFrom<>();
+        this.departures = new AVLTree<>();
     }
 
     /**
@@ -79,5 +79,4 @@ public class StationClass implements Station, Serializable {
     public Iterator<Map.Entry<DepartureKey, StopClass>> departuresFrom(String time) {
         return departures.iteratorFrom(new DepartureKey(time, Integer.MIN_VALUE));
     }
-
 }
