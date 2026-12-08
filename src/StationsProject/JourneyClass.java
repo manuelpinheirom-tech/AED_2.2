@@ -23,7 +23,7 @@ public class JourneyClass implements Journey, Serializable {
     /**
      * Constructs a new JourneyClass with the specified identifier, number of stops,
      * and insertion position.
-     *
+     * <p>
      * Time complexity: Best case: O(S), Worst case: O(S), where S is stationNumber (array allocation)
      *
      * @param id            the unique identifier of the journey
@@ -86,9 +86,9 @@ public class JourneyClass implements Journey, Serializable {
      */
     @Override
     public StopClass findStop(String stop) {
-        for(int i = 0; i < stopsNumber; i++) {
-            if(stops[i] != null) {
-                if (stops[i].station().getName().equalsIgnoreCase(stop)){
+        for (int i = 0; i < stopsNumber; i++) {
+            if (stops[i] != null) {
+                if (stops[i].station().getName().equalsIgnoreCase(stop)) {
                     return stops[i];
                 }
             }
@@ -134,7 +134,7 @@ public class JourneyClass implements Journey, Serializable {
      */
     @Override
     public void addStop(Station station, String arrival, String departure) {
-        stopIdx ++;
+        stopIdx++;
         stops[stopIdx] = new StopClass(this, station, this.stopIdx, arrival, departure);
     }
 
@@ -175,7 +175,7 @@ public class JourneyClass implements Journey, Serializable {
 
     /**
      * Compares two journey segments with already-resolved origin and destination stops.
-     *
+     * <p>
      * Time complexity: Best case: O(1), Worst case: O(1)
      */
     static int compareStops(Journey j1, StopClass o1, StopClass d1,
@@ -203,4 +203,5 @@ public class JourneyClass implements Journey, Serializable {
         StopClass d2 = other.stopAtIdx(other.indexOf(destination, o2Idx + 1));
         return compareStops(this, o1, d1, other, o2, d2);
     }
+
 }

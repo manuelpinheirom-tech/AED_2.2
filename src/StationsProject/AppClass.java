@@ -1,8 +1,6 @@
 package StationsProject;
 
-import dataStructures.Iterator;
-import dataStructures.Map;
-import dataStructures.SepChainHashTable;
+import dataStructures.*;
 import dataStructures.exceptions.*;
 
 import java.io.*;
@@ -24,6 +22,8 @@ public class AppClass implements App, Serializable {
     @Serial
     private static final long serialVersionUID = 1L;
 
+    private static final String MIN_TIME = "00:00";
+    private static final int UNREACHABLE = -1;
     private static final int NO_JOURNEYS = -1;
     private static final int MIN_HOUR = 0;
     private static final int MIN_MINUTE = 0;
@@ -258,7 +258,49 @@ public class AppClass implements App, Serializable {
     }
 
     private static int findMinTransfers(Station origin, Station destination) {
+        Map<Integer, Integer> visitedStations = new SepChainHashTable<>();
+        Map<Integer, Integer> boardedAt = new SepChainHashTable<>();
 
+        Queue<Station> queue = new QueueInList<>();
+        queue.enqueue(origin);
+        visitedStations.put(origin.getPosition(), origin.getPosition());
+        int transfers = 0;
+
+        while (!queue.isEmpty()) {
+            int levelSize = queue.size();
+            for(int i = 0; i < levelSize; i++) {
+                Station station = queue.dequeue();
+                Iterator<Map.Entry<DepartureKey, StopClass>> it = station.departuresFrom(MIN_TIME);
+                while (it.hasNext()) {
+                    StopClass boarding = it.next().value();
+                    Journey journey = boarding.journey();
+                    int jPos = journey.getPosition();
+
+                    Integer previous = boardedAt.get(jPos);
+                    if (previous != null && previous <= boarding.position())
+                        continue;
+
+                    int upTo = (previous == null) ? journey.getStopsNumber() - 1 : previous;
+                    boardedAt.put(jPos, boarding.position());
+
+                    for (int k = boarding.position() + 1; k <= upTo; k++) {
+                        Station s = journey.stopAtIdx(k).station();
+                        if (s.getPosition() == destination.getPosition())
+                            return transfers;
+                        if (s.getPosition() > destination.getPosition())
+                            break;
+                        if (visitedStations.get(s.getPosition()) == null) {
+                            visitedStations.put(s.getPosition(), s.getPosition());
+                            queue.enqueue(s);
+                        }
+                    }
+
+                }
+            }
+            transfers ++;
+
+        }
+        return UNREACHABLE;
     }
 
 

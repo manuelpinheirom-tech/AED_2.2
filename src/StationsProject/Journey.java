@@ -56,6 +56,7 @@ public interface Journey extends JourneyInfo {
      */
     int indexOf(Station station, int from);
 
+
     /**
      * Adds the first stop of the journey (with no arrival time).
      *
