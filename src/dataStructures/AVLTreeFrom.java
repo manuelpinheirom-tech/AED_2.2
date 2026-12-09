@@ -4,14 +4,35 @@ import dataStructures.exceptions.NoSuchElementException;
 
 import java.io.Serial;
 
+/**
+ * AVL Tree Sorted Map supporting range-start in-order iteration from a given lower-bound key.
+ *
+ * Space complexity: O(N), where N is the number of entries in the tree
+ *
+ * @param <K> Generic Key
+ * @param <V> Generic Value
+ */
 public class AVLTreeFrom<K extends Comparable<K>, V> extends AVLTree<K,V>{
 
     @Serial
     private static final long serialVersionUID = 1L;
 
+    /**
+     * Constructs an empty AVL tree using natural key ordering.
+     *
+     * Time complexity: Best case: O(1), Worst case: O(1)
+     */
     public AVLTreeFrom(){
         super();
     }
+
+    /**
+     * Constructs an empty AVL tree using the specified comparator.
+     *
+     * Time complexity: Best case: O(1), Worst case: O(1)
+     *
+     * @param compare the comparator used to order the keys
+     */
     public AVLTreeFrom(Comparator<K> compare){
         super(compare);
     }
@@ -38,7 +59,11 @@ public class AVLTreeFrom<K extends Comparable<K>, V> extends AVLTree<K,V>{
         private BTNode<Entry<K, V>> next;
 
         /**
+         * Constructs an iterator positioned at the first entry with key >= from.
+         *
          * Time complexity: Best case: O(1), Worst case: O(log N)
+         *
+         * @param from lower bound key for iteration
          */
         FromIterator(K from) {
             this.first = findFirstFrom(from);
@@ -46,7 +71,13 @@ public class AVLTreeFrom<K extends Comparable<K>, V> extends AVLTree<K,V>{
         }
 
         /**
+         * Finds and returns the leftmost node whose key is greater than or equal to the given key,
+         * or null if no such node exists.
+         *
          * Time complexity: Best case: O(1), Worst case: O(log N)
+         *
+         * @param from lower bound key to search for
+         * @return the first node in in-order traversal with key >= from, or null if absent
          */
         @SuppressWarnings("unchecked")
         private BTNode<Entry<K, V>> findFirstFrom(K from) {
@@ -93,6 +124,8 @@ public class AVLTreeFrom<K extends Comparable<K>, V> extends AVLTree<K,V>{
         }
 
         /**
+         * Advances the cursor to its in-order successor node, or sets it to null if at the end.
+         *
          * Time complexity: Best case: O(1), Worst case: O(log N) (amortized O(1))
          */
         private void advance() {

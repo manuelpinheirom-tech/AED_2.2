@@ -224,8 +224,9 @@ public class Main {
     }
 
     /**
-     * Time complexity: Best O(1) (invalid station or wrong order, detected before
-     * the search); Worst O(T_minTransfers), the cost of the search in the network.
+     * Executes minTransfers and prints the result.
+     * Time complexity: Best O(1) expected (invalid station or wrong order, detected
+     * before the search); Worst O(T_minTransfers), the cost of the search in the network.
      */
      private static void minTransfers(Scanner in, App app) {
         String origin = in.nextLine().trim();

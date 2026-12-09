@@ -256,17 +256,41 @@ public class AVLTree<K extends Comparable<K>,V> extends AdvancedBSTree<K,V>{
         }
         node.updateHeight();
     }
-    
+
+    /**
+     * Asserts that the tree satisfies the AVL balance and height invariants.
+     *
+     * Time complexity: Best case: O(1) (assertions disabled or tree size &lt;= 1),
+     * Worst case: O(N), where N is the number of entries in the tree
+     */
     private void invariant(){
         assert isAVL(): " AVL tree";
     }
 
+    /**
+     * Checks whether the tree satisfies the AVL balance and height invariants.
+     *
+     * Time complexity: Best case: O(1) (tree is empty, has size 1, or root violates invariant),
+     * Worst case: O(N), where N is the number of entries in the tree
+     *
+     * @return true if the tree is a valid AVL tree, false otherwise
+     */
     private boolean isAVL() {
         if (isEmpty() || size()==1)
             return true;
         return isAVL((AVLNode<Entry<K,V>>)root);
     }
 
+    /**
+     * Recursively checks whether the subtree rooted at the given node satisfies
+     * the AVL balance and height invariants.
+     *
+     * Time complexity: Best case: O(1) (null node or invariant violation at root),
+     * Worst case: O(N), where N is the number of nodes in the subtree
+     *
+     * @param node the root of the subtree to validate
+     * @return true if the subtree is a valid AVL subtree, false otherwise
+     */
     private boolean isAVL(AVLNode<Entry<K,V>> node) {
         //TODO: Left as an exercise.
         if (node == null) {

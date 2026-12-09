@@ -257,6 +257,15 @@ public class AppClass implements App, Serializable {
         return findMinTransfers(originStation, destinationStation);
     }
 
+    /**
+     * Computes the minimum number of transfers needed to travel from origin to
+     * destination using a breadth-first search (BFS) by transfer level.
+     *
+     * Time complexity: Best O(h) (the first departure from origin reaches destination
+     * on its next stop); Worst O(S * h + P) expected (each visited station calls
+     * departuresFrom in O(h), and each stop of each journey is scanned at most once
+     * due to boardedAt pruning; O(S * h + P * (S + J)) with hash collisions).
+     */
     private static int findMinTransfers(Station origin, Station destination) {
         Map<Integer, Integer> visitedStations = new SepChainHashTable<>();
         Map<Integer, Integer> boardedAt = new SepChainHashTable<>();
