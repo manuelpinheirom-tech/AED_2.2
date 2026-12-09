@@ -51,6 +51,7 @@ public class Main {
                 case FIND_JOURNEY -> findJourney(in, app);
                 case FIND_JOURNEY_MIN_STOPS -> findJourneyMinStops(in, app);
                 case REMOVE_JOURNEY -> removeJourney(in, app);
+                case MIN_TRANSFERS -> minTransfers(in, app);
             }
             command = Command.fromString(in.nextLine());
         }

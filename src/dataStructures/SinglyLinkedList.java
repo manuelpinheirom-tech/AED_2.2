@@ -1,5 +1,7 @@
 package dataStructures;
 
+import java.io.Serial;
+
 /**
  * Implementation of Singly Linked List
  *
@@ -11,6 +13,8 @@ package dataStructures;
  */
 public class SinglyLinkedList<E> extends SequenceLinkedList<E> {
 
+    @Serial
+    private static final long serialVersionUID = 1L;
     /**
      * Time complexity: Best case: O(1), Worst case: O(1)
      */

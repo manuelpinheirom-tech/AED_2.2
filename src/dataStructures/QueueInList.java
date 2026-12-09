@@ -2,6 +2,8 @@ package dataStructures;
 
 import dataStructures.exceptions.EmptyQueueException;
 
+import java.io.Serial;
+
 /**
  * Queue implementation using a SinglyLinkedList.
  *
@@ -10,6 +12,9 @@ import dataStructures.exceptions.EmptyQueueException;
  * @param <E> Generic Element
  */
 public class QueueInList<E> implements Queue<E> {
+
+    @Serial
+    private static final long serialVersionUID = 1L;
 
     // Memory of the queue: a list.
     private final List<E> list;

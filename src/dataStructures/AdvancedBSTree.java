@@ -1,4 +1,7 @@
 package dataStructures;
+
+import java.io.Serial;
+
 /**
  * Advanced Binary Search Tree
  * @author AED  Team
@@ -7,6 +10,9 @@ package dataStructures;
  * @param <V> Generic Value
  */
 abstract class AdvancedBSTree <K extends Comparable<K>,V> extends BSTree<K,V> {
+
+    @Serial
+    private static final long serialVersionUID = 1L;
     /**
      * Constructor
      */

@@ -4,7 +4,7 @@ import dataStructures.exceptions.NoSuchElementException;
 
 import java.io.Serial;
 
-public class AVLTreeFrom<K extends Comparable<K>, V> extends AVLTree{
+public class AVLTreeFrom<K extends Comparable<K>, V> extends AVLTree<K,V>{
 
     @Serial
     private static final long serialVersionUID = 1L;
@@ -48,6 +48,7 @@ public class AVLTreeFrom<K extends Comparable<K>, V> extends AVLTree{
         /**
          * Time complexity: Best case: O(1), Worst case: O(log N)
          */
+        @SuppressWarnings("unchecked")
         private BTNode<Entry<K, V>> findFirstFrom(K from) {
             BTNode<Entry<K, V>> candidate = null;
             BTNode<Entry<K, V>> node = (BTNode<Entry<K, V>>) root;

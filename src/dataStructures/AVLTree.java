@@ -1,4 +1,7 @@
 package dataStructures;
+
+import java.io.Serial;
+
 /**
  * AVL Tree Sorted Map
  * @author AED  Team
@@ -7,6 +10,9 @@ package dataStructures;
  * @param <V> Generic Value
  */
 public class AVLTree<K extends Comparable<K>,V> extends AdvancedBSTree<K,V>{
+
+    @Serial
+    private static final long serialVersionUID = 1L;
     /**
      * Constructor
      */

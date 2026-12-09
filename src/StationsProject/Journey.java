@@ -1,10 +1,11 @@
 package StationsProject;
+import java.io.Serializable;
 
 /**
  * Interface defining the operations for a Journey, extending read-only information
  * with stop manipulation, search, and comparison capabilities.
  */
-public interface Journey extends JourneyInfo {
+public interface Journey extends JourneyInfo, Serializable {
 
     /**
      * Returns the insertion order position of this journey in the network.
